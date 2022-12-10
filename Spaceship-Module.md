@@ -1,1 +1,7 @@
-The spaceship.v module handles all of the signals relating to the player. It takes in 
+The spaceship.v module handles all of the signals relating to the player's movement and lives. 
+
+## Position and Movement
+The module takes in starting coordinates through the "start_"x signal. Since the y position of the player is constant, it is handled in the top level module. Movement along the x direction is controlled by the "left" and "right" signals. These are connected to the push buttons on the DE2 board. Since the buttons on the DE2 board are active-low, the signals are flipped in the top level module before being input to the spaceship module. When the "right" signal is high and the player is within the play area, the player_x value is increased by 1 pixel every 24'd300_000 clock cycles. This value is faster than the movement speed of the aliens so that the player can overtake them. The "left" signal works the same way other than decreasing the player_x value instead of increasing it.
+
+## is_hit and lives
+The is_hit input is triggered by the collision_player.v module through the top-level module. Each time it is high, it increased the "lives" counter, which is output and used to display lives remaining and control the loss condition. The counter is buffered for 24'd200_000 clock pulses to ensure it is only counted once each time the is_hit signal goes high. This is because the alien bullets are traveling one pixel every 24'd200_000 clock pulses.
