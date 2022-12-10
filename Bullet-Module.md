@@ -7,4 +7,4 @@ The position of the bullet before it is fired is controlled by the "insert_x" an
 The "fire" input is triggered by the fire timer in the alien module for the aliens and the "shoot" signal for the player. 
 
 ## Hit Reset
-The hit_reset signal comes from the top level module. It is used for the player bullets only at the moment, but can be used for the alien bullets if implemented. If the player's bullet kills any of the aliens, that alien's collision module will pulse an "is_hit" signal. The global hit_reset signal is an OR gate of all the alien's is_hit signals located in the top level module. The hit_reset signal is passed into the 
+The hit_reset signal comes from the top level module. It is used for the player bullets only at the moment, but can be used for the alien bullets if implemented. If the player's bullet kills any of the aliens, that alien's collision module will pulse an "is_hit" signal. The global hit_reset signal is an OR gate of all the alien's is_hit signals located in the top level module. The hit_reset signal is passed into the bullet module to reset the position of the player's bullet when it kills an alien.
